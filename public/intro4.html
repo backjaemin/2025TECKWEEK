@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            padding: 0px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .wrap-mobile {
+            margin: 0;
+            width: 360px;
+            height: 640px;
+            display: flex;
+            border: 1px solid black;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            border-radius: 5%;
+            overflow: hidden;
+        }
+
+        .wrap {
+            margin-top: 163px;
+            width: 100%;
+            height: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 165px;
+        }
+
+        h1 {
+            font-size: larger;
+            padding: 0px;
+            margin: 5% 0;
+        }
+
+        h3 {
+            font-size: 16px;
+            padding: 0px;
+            margin: 0px;
+        }
+
+        .dot-wrap {
+            margin-top: 86.75px;
+            width: 114px;
+            height: 19px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+        }
+
+        .dot {
+            background-color: #504848;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+        }
+
+        .dot-gray {
+            background-color: #C2C2C2;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+        }
+
+        .subject {
+            width: 100%;
+            height: 41px;
+            margin-top: 19px;
+            color: #000;
+
+            text-align: center;
+            font-family: "Noto Sans KR";
+            font-size: 20px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+        }
+
+        .explain {
+            width: 254px;
+            height: 23px;
+            color: #000;
+
+            text-align: center;
+            font-family: "Noto Sans KR";
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 350;
+            line-height: 23px;
+            /* 143.75% */
+        }
+
+        .start {
+            width: 196px;
+            height: 50.195px;
+            flex-shrink: 0;
+
+            border-radius: 23.902px;
+            border: 4.78px solid #FFF;
+            background: #757575;
+            box-shadow: 0 4.78px 4.78px 0 rgba(0, 0, 0, 0.25);
+
+            color: #FFF;
+            text-align: center;
+            font-family: "Noto Sans KR";
+            font-size: 24px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap-mobile">
+        <div class="wrap">
+            <img src="./logo.jpg " alt="" class="logo-img">
+            <div class="subject">지금 당장 이용해보세요!</div>
+            <div class="start">START</div>
+            <div class="dot-wrap">
+                <div class="dot-gray"></div>
+                <div class="dot-gray"></div>
+                <div class="dot-gray"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+
+    </div>
+</body>
+<script>
+    document.addEventListener('click', () => {
+        window.location.href = "./intro5.html";
+    });
+</script>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            padding: 0px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .wrap-mobile {
+            margin: 0;
+            width: 360px;
+            height: 640px;
+            display: flex;
+            border: 1px solid black;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 5%;
+            overflow: hidden;
+        }
+
+        .navigation {
+            width: 100%;
+            height: 557px;
+            background-color: rgb(0, 0, 0);
+        }
+
+        nav {
+            width: 100%;
+            height: 59px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: end;
+        }
+
+        .nav-box {
+            width: 112px;
+            height: 48px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .nav-img {
+            width: 20px;
+            height: 20px;
+            margin: 5.5px 0px;
+        }
+
+        .nav-subject {
+            width: 72px;
+            height: 15px;
+            text-align: center;
+            color: #000;
+            font-family: Poppins;
+            font-size: 10.992px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 14.656px;
+            /* 133.333% */
+        }
+
+        .line {
+            width: 94px;
+            height: 2px;
+            background-color: black;
+        }
+
+        html,
+        body,
+        #map {
+            height: 100%;
+            margin: 0;
+        }
+
+        .panel {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, .92);
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-family: system-ui, -apple-system, 'Noto Sans KR', sans-serif;
+            font-size: 14px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+        }
+
+        .btn {
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+
+        .stop-marker {
+            position: relative;
+            transform: translate(-50%, -100%);
+            /* 좌표의 '아래 중앙'을 맞춤 */
+            pointer-events: none;
+            /* 지도 조작 간섭 X */
+        }
+
+        .stop-marker .label {
+            width: 6vw;
+            position: absolute;
+            bottom: 26px;
+            /* 핀 이미지 높이에 맞춰 라벨을 위로 */
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, .95);
+            color: #111827;
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.25;
+            padding: 4px 6px;
+            border-radius: 6px;
+            border: 1px solid #E5E7EB;
+        }
+
+        .stop-marker .pin {
+            width: 22px;
+            height: 22px;
+            display: block;
+        }
+
+        .kick-img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+        }
+    </style>
+
+    <script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=57i3c5jqgg"></script>
+</head>
+
+<body>
+    <div class="wrap-mobile">
+        <div class="navigation">
+            <div id="map"></div>
+            <div class="panel" id="ui">
+                <div id="status" style="margin-top:6px;color:#374151"></div>
+                
+
+                <!-- <div>
+      <div style="background-color: white; color: black; border: #374151 2px solid;">이름, 건물번호</div>
+      <div style="width: 20px; height: 30px; background-color: #374151;"></div>
+    </div> -->
+                <!-- <div style="width:15px; height:15px; border-radius: 50%; background-color: aqua;"></div> -->
+            </div>
+
+            <script>
+                /* ------------------------------------------------------------
+                 * 1) 정류장 좌표(위도,경도) 배열 — 반드시 실제 데이터로 교체
+                 * ---------------------------------------------------------- */
+                const stops = [
+                    { name: "6공학관", number: 201, lat: 35.2312020, lon: 129.0825041 },
+                    { name: "대학본부", number: 205, lat: 35.2323456, lon: 129.0829038 },
+                    { name: "인문관", number: 306, lat: 35.2326663, lon: 129.0811962 },
+                    { name: "건설관", number: 401, lat: 35.2311940, lon: 129.0803158 },
+                    { name: "제 1사범관", number: 417, lat: 35.2346616, lon: 129.0805659 },
+                    { name: "새벽벌도서관", number: 420, lat: 35.2355637, lon: 129.0810044 },
+                    { name: "예술관", number: 601, lat: 35.2325833, lon: 129.0773462 },
+                    { name: "생활과학관", number: 602, lat: 35.2339247, lon: 129.0776563 },
+                    { name: "법학관", number: 609, lat: 35.2369212, lon: 129.0791389 },
+                    { name: "제2사범관", number: 701, lat: 35.2320551, lon: 129.0752725 },
+                    { name: "경암체육관", number: 706, lat: 35.2328290, lon: 129.0751518 },
+                    { name: "학생회관", number: 708, lat: 35.2351888, lon: 129.0767243 },
+                    { name: "대운동장", number: 710, lat: 35.2338929, lon: 129.0749580 },
+                    { name: "진리관", number: 715, lat: 35.2370274, lon: 129.0775906 }
+                ]
+
+                const test = [
+                    { number: 1, company: "지쿠.png", lat: 35.2349269, lon: 129.0754534 },
+                    { number: 2, company: "지쿠.png", lat: 35.2328042, lon: 129.0768867 },
+                    { number: 3, company: "지쿠.png", lat: 35.2354922, lon: 129.0801661 },
+                    { number: 4, company: "지쿠.png", lat: 35.2363993, lon: 129.0759012 },
+                    { number: 5, company: "지쿠.png", lat: 35.2336599, lon: 129.0754880 },
+                    { number: 6, company: "지쿠.png", lat: 35.2324757, lon: 129.0789270 },
+                    { number: 7, company: "지쿠.png", lat: 35.2313566, lon: 129.0767104 },
+                    { number: 8, company: "지쿠.png", lat: 35.2349878, lon: 129.0792133 },
+                    { number: 9, company: "지쿠.png", lat: 35.2324862, lon: 129.0795338 },
+                    { number: 10, company: "지쿠.png", lat: 35.2359173, lon: 129.0753195 },
+
+                    { number: 11, company: "씽씽.png", lat: 35.2358962, lon: 129.0803212 },
+                    { number: 12, company: "씽씽.png", lat: 35.2331841, lon: 129.0763969 },
+                    { number: 13, company: "씽씽.png", lat: 35.2367781, lon: 129.0777066 },
+                    { number: 14, company: "씽씽.png", lat: 35.2317423, lon: 129.0759719 },
+                    { number: 15, company: "씽씽.png", lat: 35.2361390, lon: 129.0796384 },
+                    { number: 16, company: "씽씽.png", lat: 35.2359038, lon: 129.0805496 },
+                    { number: 17, company: "씽씽.png", lat: 35.2343257, lon: 129.0823097 },
+                    { number: 18, company: "씽씽.png", lat: 35.2334071, lon: 129.0792646 },
+                    { number: 19, company: "씽씽.png", lat: 35.2360336, lon: 129.0797454 },
+                    { number: 20, company: "씽씽.png", lat: 35.2362218, lon: 129.0794477 },
+
+                    { number: 21, company: "킥고잉.png", lat: 35.2317482, lon: 129.0809615 },
+                    { number: 22, company: "킥고잉.png", lat: 35.2326177, lon: 129.0809097 },
+                    { number: 23, company: "킥고잉.png", lat: 35.2328297, lon: 129.0818973 },
+                    { number: 24, company: "킥고잉.png", lat: 35.2314157, lon: 129.0819905 },
+                    { number: 25, company: "킥고잉.png", lat: 35.2325237, lon: 129.0811394 },
+                    { number: 26, company: "킥고잉.png", lat: 35.2324186, lon: 129.0815179 },
+                    { number: 27, company: "킥고잉.png", lat: 35.2313518, lon: 129.0809949 },
+                    { number: 28, company: "킥고잉.png", lat: 35.2330043, lon: 129.0812424 },
+                    { number: 29, company: "킥고잉.png", lat: 35.2320222, lon: 129.0810634 },
+                    { number: 30, company: "킥고잉.png", lat: 35.2321193, lon: 129.0805368 }
+                ]
+
+
+                /* ------------------------------------------------------------
+                 * 2) 지도 초기화
+                 * ---------------------------------------------------------- */
+                let map, routeLine, stopMarkers = [];
+
+                window.addEventListener('load', () => {
+                    // 지도 중심을 노선 중간으로
+                    const center = new naver.maps.LatLng(stops[2].lat, stops[2].lon);
+                    map = new naver.maps.Map('map', { center, zoom: 16, mapDataControl: false });
+
+                    stops.forEach((s, i) => {
+                        const m = new naver.maps.Marker({
+                            position: new naver.maps.LatLng(s.lat, s.lon),
+                            map,
+                            zIndex: 1000,
+                            clickable: true,
+                            icon: {
+                                content: `
+            <div>
+              <div style="background-color: white; color: black; border: #374151 2px solid; font-size:15px;">${s.number}-${s.name}</div>
+              <div style="width: 20px; height: 30px; background-color: #374151;"></div>
+            </div>
+            `
+                            }
+                        });
+                        stopMarkers.push(m);
+                    });
+
+                    test.forEach((s, i) => {
+                        const m = new naver.maps.Marker({
+                            position: new naver.maps.LatLng(s.lat, s.lon),
+                            map,
+                            zIndex: 1000,
+                            clickable: true,
+                            icon: {
+                                content: `
+            <img class="kick-img" src="./${s.company}" alt="">
+            `
+                            }
+                        });
+                        stopMarkers.push(m);
+                    })
+
+
+
+
+                    lastPos = { lat: stops[0].lat, lon: stops[0].lon };
+                    status(`초기화 완료 · 주차장 ${stops.length}개`);
+                });
+
+            </script>
+        </div>
+
+        <nav>
+            <a href="./kick.html" class="nav-box">
+                <div class="line"></div>
+                <img class="nav-img" src="./kick.png" alt="">
+                <div class="nav-subject">킥보드 • 자전거</div>
+            </a>
+            <a href="./bus.html" class="nav-box">
+                <img class="nav-img" src="./bus.png" alt="">
+                <div class="nav-subject">대중교통</div>
+            </a>
+            <a href="./taxi.html" class="nav-box">
+                <img class="nav-img" src="./taxi.png" alt="">
+                <div class="nav-subject">택시</div>
+            </a>
+        </nav>
+    </div>
+</body>
+
+
+</html>

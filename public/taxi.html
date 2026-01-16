@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+            --bg: #f6f7f9;
+            --card: #fff;
+            --line: #e6e8ec;
+            --text: #111827;
+            --muted: #6b7280;
+            --blue: #1a73e8;
+            --blue-600: #1666ce;
+            --green: #22c55e;
+            --dot: #d1d5db;
+            --radius: 14px;
+            --shadow: 0 6px 22px rgba(16, 24, 40, .06);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif
+        }
+
+        .app {
+            max-width: 420px;
+            margin: 0 auto;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            z-index: 10
+        }
+
+        header .wrap {
+            padding: 14px 16px
+        }
+
+        .title {
+            font-weight: 800;
+            font-size: 18px
+        }
+
+        main {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 14px;
+        }
+
+        .head {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            align-items: flex-start
+        }
+
+        .name {
+            font-weight: 800;
+            font-size: 16px;
+            line-height: 1.2
+        }
+
+        .capacity {
+            display: flex;
+            gap: 6px
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--dot);
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05);
+        }
+
+        .dot.on {
+            background: var(--green)
+        }
+
+        .meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 10px;
+            margin-top: 12px;
+        }
+
+        .label {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 2px
+        }
+
+        .value {
+            font-weight: 800
+        }
+
+        .cell {
+            display: flex;
+            flex-direction: column
+        }
+
+        .actions {
+            margin-top: 12px;
+            display: flex
+        }
+
+        .btn {
+            width: 100%;
+            height: 44px;
+            border: none;
+            border-radius: 12px;
+            background: var(--blue);
+            color: #fff;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            line-height: 44px;
+        }
+
+        .btn:active {
+            background: var(--blue-600)
+        }
+    </style>
+    <style>
+        body {
+            padding: 0px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .wrap-mobile {
+            margin: 0;
+            width: 360px;
+            height: 640px;
+            display: flex;
+            border: 1px solid black;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 5%;
+            overflow: hidden;
+        }
+
+        .navigation {
+            width: 100%;
+            height: 557px;
+
+
+            display: flex;
+            flex-direction: column;
+            overflow: auto;
+            /* 자식 넘침 잘라내기 */
+
+        }
+
+        nav {
+            width: 100%;
+            height: 59px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: end;
+        }
+
+        .nav-box {
+            width: 112px;
+            height: 48px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .nav-img {
+            width: 20px;
+            height: 20px;
+            margin: 5.5px 0px;
+        }
+
+        .nav-subject {
+            width: 72px;
+            height: 15px;
+            text-align: center;
+            color: #000;
+            font-family: Poppins;
+            font-size: 10.992px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 14.656px;
+            /* 133.333% */
+        }
+
+        .line {
+            width: 94px;
+            height: 2px;
+            background-color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap-mobile">
+        <div class="navigation">
+            <header>
+                <div class="wrap">
+                    <div class="title" style="text-align: center;">Pusan ​​National University Taxi</div>
+                </div>
+            </header>
+
+            <main aria-label="부산대학교 건물 리스트">
+                <!-- 반복 카드 -->
+                <section class="card">
+                    <div class="head">
+                        <div class="name">제6공학관 201동</div>
+                        <div class="capacity"><span class="dot on"></span><span class="dot on"></span><span
+                                class="dot on"></span><span class="dot"></span></div>
+                    </div>
+                    <div class="meta">
+                        <div class="cell"><span class="label">시간</span><span class="value">4분</span></div>
+                        <div class="cell"><span class="label">요금</span><span class="value">1200원/인당<span
+                                    class="label"></span></span></div>
+                    </div>
+                    <div class="actions"><a class="btn" href="./taxi2.html">파티합류</a></div>
+                    
+                </section>
+
+                <section class="card">
+                    <div class="head">
+                        <div class="name">인문관 360동</div>
+                        <div class="capacity"><span class="dot on"></span><span class="dot on"></span><span
+                                class="dot on"></span><span class="dot"></span></div>
+                    </div>
+                    <div class="meta">
+                        <div class="cell"><span class="label">시간</span><span class="value">5분</span></div>
+                        <div class="cell"><span class="label">요금</span><span class="value">1200원/인당<span
+                                    class="label"></span></span></div>
+                    </div>
+                    <div class="actions"><a class="btn" href="./taxi2.html">파티합류</a></div>
+                </section>
+
+                <section class="card">
+                    <div class="head">
+                        <div class="name">미술관 707동</div>
+                        <div class="capacity"><span class="dot on"></span><span class="dot"></span><span
+                                class="dot"></span><span class="dot"></span></div>
+                    </div>
+                    <div class="meta">
+                        <div class="cell"><span class="label">시간</span><span class="value">6분</span></div>
+                        <div class="cell"><span class="label">요금</span><span class="value">1200원/인당 <span
+                                    class="label"></span></span></div>
+                    </div>
+                    <div class="actions"><a class="btn" href="./taxi2.html">파티합류</a></div>
+                </section>
+
+                <section class="card">
+                    <div class="head">
+                        <div class="name">학생회관 708동</div>
+                        <div class="capacity"><span class="dot on"></span><span class="dot"></span><span
+                                class="dot"></span><span class="dot"></span></div>
+                    </div>
+                    <div class="meta">
+                        <div class="cell"><span class="label">시간</span><span class="value">6분</span></div>
+                        <div class="cell"><span class="label">요금</span><span class="value">4800원 <span
+                                    class="label"></span></span></div>
+                    </div>
+                    <div class="actions"><button class="btn">파티합류</button></div>
+                </section>
+
+                <section class="card">
+                    <div class="head">
+                        <div class="name">대운동장</div>
+                        <div class="capacity"><span class="dot on"></span><span class="dot"></span><span
+                                class="dot"></span><span class="dot"></span></div>
+                    </div>
+                    <div class="meta">
+                        <div class="cell"><span class="label">시간</span><span class="value">7분</span></div>
+                        <div class="cell"><span class="label">요금</span><span class="value">4800원 <span
+                                    class="label"></span></span></div>
+                    </div>
+                    <div class="actions"><button class="btn">파티합류</button></div>
+                </section>
+
+                <section class="card">
+                    <div class="head">
+                        <div class="name">자유관</div>
+                        <div class="capacity"><span class="dot on"></span><span class="dot"></span><span
+                                class="dot"></span><span class="dot"></span></div>
+                    </div>
+                    <div class="meta">
+                        <div class="cell"><span class="label">시간</span><span class="value">4분</span></div>
+                        <div class="cell"><span class="label">요금</span><span class="value">4800원 <span
+                                    class="label"></span></span></div>
+                    </div>
+                    <div class="actions"><button class="btn">파티합류</button></div>
+                </section>
+
+                <section class="card">
+                    <div class="head">
+                        <div class="name">웅비&amp;진리&amp;효원재</div>
+                        <div class="capacity"><span class="dot on"></span><span class="dot"></span><span
+                                class="dot"></span><span class="dot"></span></div>
+                    </div>
+                    <div class="meta">
+                        <div class="cell"><span class="label">시간</span><span class="value">6분</span></div>
+                        <div class="cell"><span class="label">요금</span><span class="value">4800원 <span
+                                    class="label"></span></span></div>
+                    </div>
+                    <div class="actions"><button class="btn">파티합류</button></div>
+                </section>
+
+                <section class="card">
+                    <div class="head">
+                        <div class="name">중앙도서관</div>
+                        <div class="capacity"><span class="dot on"></span><span class="dot"></span><span
+                                class="dot"></span><span class="dot"></span></div>
+                    </div>
+                    <div class="meta">
+                        <div class="cell"><span class="label">시간</span><span class="value">5분</span></div>
+                        <div class="cell"><span class="label">요금</span><span class="value">4800원 <span
+                                    class="label"></span></span></div>
+                    </div>
+                    <div class="actions"><button class="btn">파티합류</button></div>
+                </section>
+
+                <section class="card">
+                    <div class="head">
+                        <div class="name">새벽벌도서관</div>
+                        <div class="capacity"><span class="dot on"></span><span class="dot"></span><span
+                                class="dot"></span><span class="dot"></span></div>
+                    </div>
+                    <div class="meta">
+                        <div class="cell"><span class="label">시간</span><span class="value">4분</span></div>
+                        <div class="cell"><span class="label">요금</span><span class="value">4800원 <span
+                                    class="label"></span></span></div>
+                    </div>
+                    <div class="actions"><button class="btn">파티합류</button></div>
+                </section>
+            </main>
+        </div>
+
+        <nav>
+            <a href="./kick.html" class="nav-box">
+                <img class="nav-img" src="./kick.png" alt="">
+                <div class="nav-subject">킥보드 • 자전거</div>
+            </a>
+            <a href="./bus.html" class="nav-box">
+                <img class="nav-img" src="./bus.png" alt="">
+                <div class="nav-subject">대중교통</div>
+            </a>
+            <a href="./taxi.html" class="nav-box">
+                <div class="line"></div>
+                <img class="nav-img" src="./taxi.png" alt="">
+                <div class="nav-subject">택시</div>
+            </a>
+        </nav>
+    </div>
+</body>
+
+
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            padding: 0px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .wrap-mobile {
+            margin: 0;
+            width: 360px;
+            height: 640px;
+            background-color: #B0B0B0;
+            display: flex;
+            border: 1px solid black;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            border-radius: 5%;
+            overflow: hidden;
+        }
+
+        .wrap {
+            margin-top: 163px;
+            width: 100%;
+            height: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 165px;
+        }
+
+        h1 {
+            font-size: larger;
+            padding: 0px;
+            margin: 5% 0;
+        }
+
+        h3 {
+            font-size: 16px;
+            padding: 0px;
+            margin: 0px;
+        }
+
+        .dot-wrap {
+            margin-top: 86.75px;
+            width: 114px;
+            height: 19px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+        }
+
+        .dot {
+            background-color: #504848;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+        }
+
+        .dot-gray {
+            background-color: #C2C2C2;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+        }
+
+        .subject {
+            width: 100%;
+            height: 41px;
+            margin-top: 19px;
+            color: #000;
+
+            text-align: center;
+            font-family: "Noto Sans KR";
+            font-size: 20px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+        }
+
+        .explain {
+            width: 254px;
+            height: 23px;
+            color: #000;
+
+            text-align: center;
+            font-family: "Noto Sans KR";
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 350;
+            line-height: 23px;
+            /* 143.75% */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap-mobile">
+        <div class="wrap">
+            <div data-layer="access rights" class="AccessRights"
+                style="width: 260px; height: 400px; position: relative; background: white; overflow: hidden; border-radius: 5px">
+                <div data-layer="편리한 서비스 이용을 위한 접근 권한 허용이 필요합니다."
+                    style="width: 198px; height: 46px; left: 24px; top: 23px; position: absolute; color: #363636; font-size: 16px; font-family: Noto Sans KR; font-weight: 700; line-height: 16px; letter-spacing: 0.06px; word-wrap: break-word">
+                    편리한 서비스 이용을 위한<br />접근 권한 허용이 필요합니다.</div>
+                <div data-layer="위치정보 (선택)"
+                    style="width: 115px; height: 20px; left: 24px; top: 117px; position: absolute; color: #363636; font-size: 16px; font-family: Noto Sans KR; font-weight: 700; line-height: 16px; letter-spacing: 0.06px; word-wrap: break-word">
+                    위치정보 (선택)</div>
+                <div data-layer="사용자 주변의 이동수단 추천"
+                    style="width: 183px; height: 23px; left: 24px; top: 137px; position: absolute; color: black; font-size: 12px; font-family: Noto Sans KR; font-weight: 350; line-height: 21.66px; letter-spacing: 0.06px; word-wrap: break-word">
+                    사용자 주변의 이동수단 추천</div>
+                <div data-layer="해당 기능 이용 시 동의를 받고 있으며, 허용하지 않아도 서비스 이용이 가능합니다."
+                    style="width: 220px; height: 36px; left: 24px; top: 217px; position: absolute; color: black; font-size: 14px; font-family: Noto Sans KR; font-weight: 350; line-height: 21.66px; letter-spacing: 0.06px; word-wrap: break-word">
+                    해당 기능 이용 시 동의를 받고 있으며, <br />허용하지 않아도 서비스 이용이 가능합니다.</div>
+                <div data-layer="Line" class="Line"
+                    style="width: 260px; height: 0px; left: 0px; top: 312px; position: absolute; outline: 1.50px #E6E6E6 solid; outline-offset: -0.75px">
+                </div>
+                <div data-layer="Rectangle 4099" class="Rectangle4099"
+                    style="width: 209px; height: 51px; left: 26px; top: 320px; position: absolute; background: #757575; border-radius: 5px">
+                </div>
+                <div data-layer="확인"
+                    style="width: 47px; height: 27px; left: 107px; top: 335px; position: absolute; color: white; font-size: 24px; font-family: Noto Sans KR; font-weight: 350; line-height: 21.66px; letter-spacing: 0.06px; word-wrap: break-word">
+                    확인</div>
+        </div>
+    </div>
+
+    </div>
+</body>
+<script>
+    document.addEventListener('click', () => {
+        window.location.href = "./bus.html";
+    });
+</script>
+
+</html>

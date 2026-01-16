@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            padding: 0px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .wrap-mobile {
+            margin: 0;
+            width: 360px;
+            height: 640px;
+            display: flex;
+            border: 1px solid black;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 5%;
+            overflow: hidden;
+        }
+
+        .navigation {
+            width: 100%;
+            height: 557px;
+            background-color: rgb(0, 0, 0);
+        }
+
+        nav {
+            width: 100%;
+            height: 59px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: end;
+        }
+
+        .nav-box {
+            width: 112px;
+            height: 48px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .nav-img {
+            width: 20px;
+            height: 20px;
+            margin: 5.5px 0px;
+        }
+
+        .nav-subject {
+            width: 72px;
+            height: 15px;
+            text-align: center;
+            color: #000;
+            font-family: Poppins;
+            font-size: 10.992px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 14.656px;
+            /* 133.333% */
+        }
+
+        .line {
+            width: 94px;
+            height: 2px;
+            background-color: black;
+        }
+
+        html,
+        body,
+        #map {
+            height: 100%;
+            margin: 0;
+        }
+
+        .panel {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, .92);
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-family: system-ui, -apple-system, 'Noto Sans KR', sans-serif;
+            font-size: 14px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+        }
+
+        .btn {
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+
+        .stop-marker {
+            position: relative;
+            transform: translate(-50%, -100%);
+            /* 좌표의 '아래 중앙'을 맞춤 */
+            pointer-events: none;
+            /* 지도 조작 간섭 X */
+        }
+
+        .stop-marker .label {
+            width: 6vw;
+            position: absolute;
+            bottom: 26px;
+            /* 핀 이미지 높이에 맞춰 라벨을 위로 */
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, .95);
+            color: #111827;
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.25;
+            padding: 4px 6px;
+            border-radius: 6px;
+            border: 1px solid #E5E7EB;
+        }
+
+        .stop-marker .pin {
+            width: 22px;
+            height: 22px;
+            display: block;
+        }
+    </style>
+
+    <script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=57i3c5jqgg"></script>
+</head>
+
+<body>
+    <div class="wrap-mobile">
+        <div class="navigation">
+            <div id="map"></div>
+        
+
+            <script>
+                /* ------------------------------------------------------------
+                 * 1) 정류장 좌표(위도,경도) 배열 — 반드시 실제 데이터로 교체
+                 *    순서는 노선 진행 순서대로.
+                 * ---------------------------------------------------------- */
+                const busl = [
+                    { lat: 35.236325, lon: 129.079119 },
+                    { lat: 35.233791, lon: 129.083502 },
+                    { lat: 35.230583, lon: 129.084910 },
+                    { lat: 35.233488, lon: 129.076403 },
+                    { lat: 35.233769, lon: 129.075700 }
+                ]
+
+
+
+                const stops = [
+                    { name: "부산대역", lat: 35.230090, lon: 129.089166 },
+                    { name: "부산대역-부산은행", lat: 35.231106, lon: 129.088903 },
+                    { name: "부산은행", lat: 35.231375, lon: 129.085747 },
+                    { name: "부산대정문", lat: 35.231615, lon: 129.084550 },
+                    { name: "부산대정문-부산대본관", lat: 35.231918, lon: 129.083152 },
+                    { name: "부산대본관", lat: 35.232927, lon: 129.083471 },
+                    { name: "부산대본관-부산대문창회관", lat: 35.233665, lon: 129.083770 },
+                    { name: "부산대문창회관", lat: 35.234166, lon: 129.082315 },
+                    { name: "부산대문창회관-새벽벌도서관", lat: 35.234237, lon: 129.081845 },
+                    { name: "새벽별도서관", lat: 35.235206, lon: 129.081353 },
+                    { name: "부산대사회관", lat: 35.235878, lon: 129.079899 },
+                    { name: "부산대사회관-부산대법학관", lat: 35.236460, lon: 129.078956 },
+                    { name: "부산대법학관", lat: 35.236088, lon: 129.078730 },
+                    { name: "부산대화학관", lat: 35.234488, lon: 129.078205 },
+                    { name: "부산대예술관", lat: 35.232622, lon: 129.077711 },
+                    { name: "부산대예술관-부산대미술관1", lat: 35.232164, lon: 129.077546 },
+                    { name: "부산대예술관-부산대미술관2", lat: 35.232441, lon: 129.076246 },
+                    { name: "부산대미술관", lat: 35.232700, lon: 129.076204 },
+                    { name: "학생회관", lat: 35.233371, lon: 129.076349 },
+                    { name: "학생회관-부산대경암체육관", lat: 35.233615, lon: 129.076356 },
+                    { name: "부산대경암체육관", lat: 35.233787, lon: 129.075464 },
+
+                    { name: "부산대경암체육관", lat: 35.233787, lon: 129.075464 },
+                    { name: "학생회관-부산대경암체육관", lat: 35.233615, lon: 129.076356 },
+                    { name: "학생회관", lat: 35.233371, lon: 129.076349 },
+                    { name: "부산대미술관", lat: 35.232700, lon: 129.076204 },
+                    { name: "부산대예술관-부산대미술관2", lat: 35.232441, lon: 129.076246 },
+                    { name: "부산대예술관-부산대미술관1", lat: 35.232164, lon: 129.077546 },
+                    { name: "부산대예술관", lat: 35.232622, lon: 129.077711 },
+                    { name: "부산대생활환경관", lat: 35.234120, lon: 129.078088 },
+                    { name: "부산대화학관", lat: 35.234488, lon: 129.078205 },
+                    { name: "부산대법학관", lat: 35.236088, lon: 129.078730 },
+                    { name: "부산대사회관-부산대법학관", lat: 35.236460, lon: 129.078956 },
+                    { name: "부산대사회관", lat: 35.235878, lon: 129.079899 },
+                    { name: "새벽별도서관", lat: 35.235206, lon: 129.081353 },
+                    { name: "부산대문창회관-새벽벌도서관", lat: 35.234237, lon: 129.081845 },
+                    { name: "부산대문창회관", lat: 35.234166, lon: 129.082315 },
+                    { name: "부산대본관-부산대문창회관", lat: 35.233665, lon: 129.083770 },
+                    { name: "부산대본관", lat: 35.232927, lon: 129.083471 },
+                    { name: "부산대정문-부산대본관", lat: 35.231918, lon: 129.083152 },
+                    { name: "부산대정문", lat: 35.231615, lon: 129.084550 },
+                    { name: "부산대정문-금정등기소", lat: 35.231504, lon: 129.085123 },
+                    { name: "금정등기소", lat: 35.230609, lon: 129.084928 },
+                    { name: "금정등기소-부산대후문", lat: 35.229006, lon: 129.084454 },
+                    { name: "부산대후문", lat: 35.228788, lon: 129.084993 },
+                    { name: "신한은행", lat: 35.228139, lon: 129.086478 },
+                    { name: "신한은행-부산대역", lat: 35.227380, lon: 129.088612 },
+                    { name: "부산대역", lat: 35.230090, lon: 129.089166 }
+                ]
+
+                /* ------------------------------------------------------------
+                 * 2) 지도 초기화
+                 * ---------------------------------------------------------- */
+                let map, routeLine, stopMarkers = [];
+                let busMarker;      // 현재 버스 마커
+                let animId = null;  // 부드러운 이동 requestAnimationFrame 핸들
+                let lastPos = null; // 직전 좌표
+
+                window.addEventListener('load', () => {
+                    // 지도 중심을 노선 중간으로
+                    const center = new naver.maps.LatLng(stops[2].lat, stops[2].lon);
+                    map = new naver.maps.Map('map', { center, zoom: 16, mapDataControl: false });
+
+                    // 정류장 마커
+                    stops.forEach((s, i) => {
+                        // 하이픈(-) 있는 이름은 '구간 포인트' → 마커 X
+                        const isRealStop = (s) => !s.name.includes('-');
+
+                        // XSS 방지용 간단 이스케이프 (라벨에 넣을 때)
+                        const esc = (t) => t.replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+
+                        // 정류장 마커 (하이픈 없는 것만)
+                        stops.forEach((s, i) => {
+                            if (!isRealStop(s)) return; // 구간 포인트는 스킵
+
+                            const m = new naver.maps.Marker({
+                                position: new naver.maps.LatLng(s.lat, s.lon),
+                                map,
+                                zIndex: 1000,
+                                clickable: true,
+                                icon: {
+                                    // content 방식을 쓰되, transform으로 '핀 끝 = 좌표' 정밀 정렬
+                                    content: `
+                        <div class="stop-marker" title="${i + 1}. ${esc(s.name)}">
+                          <div class="label">${esc(s.name)}</div>
+                          <img class="pin" src="./bus-stop3.png" alt="정류장">
+                        </div>
+                      `
+                                }
+                            });
+                            stopMarkers.push(m);
+                        });
+
+                        busl.forEach((s, i) => {
+                        const m = new naver.maps.Marker({
+                            position: new naver.maps.LatLng(s.lat, s.lon),
+                            map,
+                            zIndex: 1000,
+                            clickable: true,
+                            icon: {
+                                content: `
+                                 <img style="width:40px;" src="./busreal.png" alt="">
+                                   `
+                            }
+                        });
+                        stopMarkers.push(m);
+                    })
+
+                    });
+
+                    // 노선 폴리라인
+                    const path = stops.map(s => new naver.maps.LatLng(s.lat, s.lon));
+                    routeLine = new naver.maps.Polyline({
+                        map,
+                        path,
+                        strokeColor: '#2563EB',
+                        strokeOpacity: 0.9,
+                        strokeWeight: 5
+                    });
+
+
+                
+
+
+
+                    //             // 버스 마커
+                    //             busMarker = new naver.maps.Marker({
+                    //                 position: new naver.maps.LatLng(stops[0].lat, stops[0].lon),
+                    //                 map,
+                    //                 icon: {
+                    //                     content: `
+                    // <div style="
+                    //   width:28px;height:28px;border-radius:50%;
+                    //   background:#22C55E;color:#fff;display:flex;align-items:center;justify-content:center;
+                    //   box-shadow:0 8px 20px rgba(0,0,0,.25);font-weight:700">버스</div>`
+                    //                 }
+                    //             });
+
+                    // naver.maps.Event.once(map, 'init', () => {
+                    //     // 노선 전체가 보이도록
+                    //     const bounds = stops.reduce((b, s) => b.extend(new naver.maps.LatLng(s.lat, s.lon)),
+                    //         new naver.maps.LatLngBounds(new naver.maps.LatLng(stops[0].lat, stops[0].lon),
+                    //             new naver.maps.LatLng(stops[0].lat, stops[0].lon)));
+                    //     map.fitBounds(bounds, { top: 40, right: 40, bottom: 40, left: 40 });
+                    // });
+
+                    // lastPos = { lat: stops[0].lat, lon: stops[0].lon };
+                    // status(`초기화 완료 · 정류장 ${stops.length}개`);
+                });
+
+                /* ------------------------------------------------------------
+                 * 3) 버스 위치 갱신(부드럽게 애니메이션)
+                 *    setBusPosition(lat, lon): 외부(서버/오픈API)에서 좌표를 받았다고 가정하고 호출
+                 * ---------------------------------------------------------- */
+                // function setBusPosition(lat, lon, durationMs = 1200) {
+                //     const start = { lat: lastPos.lat, lon: lastPos.lon };
+                //     const end = { lat, lon };
+                //     const t0 = performance.now();
+
+                //     if (animId) cancelAnimationFrame(animId);
+
+                //     const step = (now) => {
+                //         const p = Math.min(1, (now - t0) / durationMs);             // 0..1
+                //         const ease = 1 - Math.pow(1 - p, 3);                         // easeOutCubic
+                //         const curLat = start.lat + (end.lat - start.lat) * ease;
+                //         const curLon = start.lon + (end.lon - start.lon) * ease;
+                //         busMarker.setPosition(new naver.maps.LatLng(curLat, curLon));
+                //         if (p < 1) {
+                //             animId = requestAnimationFrame(step);
+                //         } else {
+                //             lastPos = end;
+                //             animId = null;
+                //         }
+                //     };
+                //     animId = requestAnimationFrame(step);
+                // }
+
+                // /* ------------------------------------------------------------
+                //  * 4) 데모용: 임의의 정류장 사이 좌표로 이동 (버튼 이벤트)
+                //  *    실제에선 오픈API/서버에서 받은 (위도,경도)를 setBusPosition에 넣어주면 됨.
+                //  * ---------------------------------------------------------- */
+                // function demoJump() {
+                //     // 임의 구간을 골라 그 사이의 랜덤 지점으로 점프
+                //     const i = Math.max(0, Math.min(stops.length - 2, Math.floor(Math.random() * (stops.length - 1))));
+                //     const A = stops[i], B = stops[i + 1];
+                //     const r = Math.random();
+                //     const lat = A.lat + (B.lat - A.lat) * r;
+                //     const lon = A.lon + (B.lon - A.lon) * r;
+                //     setBusPosition(lat, lon);
+                //     status(`임의 갱신 → 구간 ${i + 1}~${i + 2} / 진행도 ${(r * 100).toFixed(0)}%`);
+                // }
+
+                // function status(msg) { document.getElementById('status').textContent = msg; }
+            </script>
+        </div>
+
+        <nav>
+            <a href="./kick.html" class="nav-box">
+                <img class="nav-img" src="./kick.png" alt="">
+                <div class="nav-subject">킥보드 • 자전거</div>
+            </a>
+            <a href="./bus.html" class="nav-box">
+                <div class="line"></div>
+                <img class="nav-img" src="./bus.png" alt="">
+                <div class="nav-subject">대중교통</div>
+            </a>
+            <a href="./taxi.html" class="nav-box">
+                <img class="nav-img" src="./taxi.png" alt="">
+                <div class="nav-subject">택시</div>
+            </a>
+        </nav>
+    </div>
+</body>
+
+
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        :root {
+            --bg: #f7f8fb;
+            --card: #ffffff;
+            --text: #111827;
+            --muted: #6b7280;
+            --primary: #7c89ff;
+            --primary-pressed: #5f6cff;
+            --border: #e5e7eb;
+            --ring: #c7ceff;
+            --radius: 16px;
+            --shadow: 0 10px 25px rgba(0, 0, 0, .06);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .app {
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 520px;
+            padding: 16px 16px 24px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .back {
+            color: #374151;
+            text-decoration: none;
+            display: inline-flex;
+            gap: 6px;
+            font-weight: 700
+        }
+
+        .header h1 {
+            margin: 0 auto;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: .2px;
+        }
+
+        .section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: var(--shadow);
+            margin-top: 10px;
+        }
+
+        .section h2 {
+            margin: 0 0 12px;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .label {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .field {
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        select,
+        input[type="tel"] {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            outline: 0;
+            background: #fff;
+            font-size: 15px;
+            transition: border .15s, box-shadow .15s;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--ring);
+        }
+
+        .inline {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: nowrap;
+        }
+
+        .inline input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .btn {
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--primary);
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .04s ease, background .15s;
+            white-space: nowrap;
+            height: 48px;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+            background: var(--primary-pressed);
+        }
+
+        .group {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin: 6px 0 4px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .chip input {
+            accent-color: var(--primary);
+        }
+
+        .check {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .check input {
+            margin-top: 3px;
+            accent-color: var(--primary);
+        }
+
+        .submit-wrap {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 14px;
+        }
+    </style>
+
+    <style>
+        body {
+            padding: 0px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .wrap-mobile {
+            margin: 0;
+            width: 360px;
+            height: 640px;
+            display: flex;
+            border: 1px solid black;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 5%;
+            overflow: hidden;
+        }
+
+        .navigation {
+            width: 100%;
+            height: 557px;
+
+
+            display: flex;
+            flex-direction: column;
+            overflow: auto;
+            /* 자식 넘침 잘라내기 */
+
+        }
+
+        nav {
+            width: 100%;
+            height: 59px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: end;
+        }
+
+        .nav-box {
+            width: 112px;
+            height: 48px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .nav-img {
+            width: 20px;
+            height: 20px;
+            margin: 5.5px 0px;
+        }
+
+        .nav-subject {
+            width: 72px;
+            height: 15px;
+            text-align: center;
+            color: #000;
+            font-family: Poppins;
+            font-size: 10.992px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 14.656px;
+            /* 133.333% */
+        }
+
+        .line {
+            width: 94px;
+            height: 2px;
+            background-color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap-mobile">
+        <div class="navigation">
+            <div class="app">
+                <div class="page" role="main" aria-labelledby="title">
+                    <div class="header">
+                        <a class="back" href="javascript:history.back()">← 뒤로</a>
+                        <h1 id="title">파티합류</h1>
+                        <span style="width:48px;"></span>
+                    </div>
+
+                    <!-- 목적지 -->
+                    <div class="section" aria-labelledby="sec-destination">
+                        <h2 id="sec-destination">어디로 가시나요?</h2>
+                        <label class="label" for="destination">캠퍼스 건물</label>
+                        <div class="field">
+                            <select id="destination" aria-label="목적지 선택" required>
+                                <!-- 기본값을 제6공학관으로 선택 -->
+                                <option>제6공학관</option>
+                                <option>인문관</option>
+                                <option>언어교육원</option>
+                                <option>물리관</option>
+                                <option>법학관</option>
+                                <option>사회관</option>
+                                <option>약학관</option>
+                                <option>미술관</option>
+                                <option>학생회관</option>
+                                <option>대운동장</option>
+                                <option>자유관</option>
+                                <option>웅비&진리관&효원재</option>
+                                <option>중앙도서관 새벽벌도서관</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 내 정보 -->
+                    <div class="section" aria-labelledby="sec-info">
+                        <h2 id="sec-info">내 정보</h2>
+
+                        <div class="field">
+                            <span class="label">성별</span>
+                            <div class="group" role="radiogroup" aria-label="성별">
+                                <label class="chip"><input type="radio" name="gender" value="female"> 여성</label>
+                                <label class="chip"><input type="radio" name="gender" value="male"> 남성</label>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="phone">전화번호</label>
+                            <div class="inline">
+                                <input id="phone" type="tel" placeholder="010-1234-5678" inputmode="numeric"
+                                    autocomplete="tel" />
+                                <button class="btn" type="button">확인</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 개인정보 & 선호도 -->
+                    <div class="section" aria-labelledby="sec-privacy">
+                        <h2 id="sec-privacy">개인정보 및 선호도</h2>
+
+                        <label class="check">
+                            <input type="checkbox" id="agree" required>
+                            <span>라이드 조율을 위해 내 전화번호 공유에 동의합니다 (필수)</span>
+                        </label>
+
+
+                        <div class="submit-wrap">
+                            <a class="btn" id="submitBtn" type="button" href="./taxi3.html">참가</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                // 전화번호 자동 하이픈: 010-XXXX-XXXX
+                const phone = document.getElementById('phone');
+
+                function formatPhone(value) {
+                    const digits = value.replace(/\D/g, '').slice(0, 11);
+                    if (digits.length <= 3) return digits;
+                    if (digits.length <= 7) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+                    return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+                }
+
+                phone.addEventListener('input', () => {
+                    phone.value = formatPhone(phone.value);
+                });
+
+                phone.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    const text = (e.clipboardData || window.clipboardData).getData('text');
+                    phone.value = formatPhone(text);
+                });
+
+                function validPhone(v) { return /^01[0-9]-\d{3,4}-\d{4}$/.test(v); }
+
+            </script>
+        </div>
+
+        <nav>
+            <a href="./kick.html" class="nav-box">
+                <img class="nav-img" src="./kick.png" alt="">
+                <div class="nav-subject">킥보드 • 자전거</div>
+            </a>
+            <a href="./bus.html" class="nav-box">
+                <img class="nav-img" src="./bus.png" alt="">
+                <div class="nav-subject">대중교통</div>
+            </a>
+            <a href="./taxi.html" class="nav-box">
+                <div class="line"></div>
+                <img class="nav-img" src="./taxi.png" alt="">
+                <div class="nav-subject">택시</div>
+            </a>
+        </nav>
+    </div>
+</body>
+
+
+</html>

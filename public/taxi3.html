@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        :root {
+            --bg: #ffffff;
+            --card: #ffffff;
+            --muted: #6b7280;
+            --text: #111827;
+            --accent: #757575;
+            --danger: #dc2626;
+            --yellow: #d97706;
+            --bubble-me: #dcfce7;
+            --bubble-you: #f3f4f6;
+            --border: #e5e7eb;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Apple SD Gothic Neo, Noto Sans KR, "Malgun Gothic", "맑은 고딕", sans-serif
+        }
+
+        .phone {
+            max-width: 420px;
+            height: 100dvh;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg)
+        }
+
+        .header {
+            padding: 14px 16px 12px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(180deg, rgba(22, 163, 74, .12), rgba(22, 163, 74, 0));
+            border-bottom: 1px solid var(--border)
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .badge {
+            padding: 2px 8px;
+            font-size: 12px;
+            border-radius: 999px;
+            background: rgba(22, 163, 74, .12);
+            color: #166534;
+            border: 1px solid rgba(22, 163, 74, .35)
+        }
+
+        .subtitle {
+            margin-top: 4px;
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        /* ✅ 페이지 본문 자체는 스크롤 막고(=고정), 채팅만 스크롤!!! */
+        .scroll {
+            flex: 1;
+            overflow: visible;
+            /* 전체 스크롤 X !!! */
+            padding: 12px 12px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* 파티 멤버 카드 */
+        .section-label {
+            font-size: 16px;
+            color: var(--muted);
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            font-weight: bold
+        }
+
+        .members {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .04)
+        }
+
+        .row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px
+        }
+
+        .avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            color: #fff;
+            margin-top: 2px
+        }
+
+        .leader .avatar {
+            background: #16a34a
+        }
+
+        .me .avatar {
+            background: #3b82f6
+        }
+
+        .meta-line {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .info {
+            line-height: 1.15
+        }
+
+        .name {
+            font-weight: 800
+        }
+
+        .empty {
+            opacity: .5;
+            border-style: dashed
+        }
+
+        .hint {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        /* ✅ 여기만 스크롤!!!!! */
+        .chat-section {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0
+        }
+
+        .chat-wrap {
+            flex: 1;
+            overflow-y: auto;
+            /* 스크롤 포인트!!! */
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            /* 선택: iOS에서 끊김 줄이기 */
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* 말풍선 기본(탈출 방지 포함) */
+        .chat {
+            display: flex;
+            gap: 8px;
+            align-items: flex-end
+        }
+
+        .chat>div {
+            min-width: 0
+        }
+
+        /* flex 수축 허용 */
+        .chat.me {
+            justify-content: flex-end
+        }
+
+        .bubble {
+            display: inline-block;
+            max-width: min(40ch, 92%);
+            /* 대략 한글 20자 폭!!! */
+        }
+
+        @supports (width:1ic) {
+            .bubble {
+                max-width: min(20ic, 92%)
+            }
+        }
+
+        /* CJK 정밀폭 */
+        .bubble {
+            padding: 10px 12px;
+            font-size: 14px;
+            line-height: 1.45;
+            white-space: normal;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            color: var(--text)
+        }
+
+        .chat.you .bubble {
+            background: var(--bubble-you)
+        }
+
+        .chat.me .bubble {
+            background: var(--bubble-me);
+            border-color: #a8a8a8
+        }
+
+        .sender {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 4px
+        }
+
+        .meta {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        .dock {
+            position: sticky;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 10px 12px 14px;
+            background: linear-gradient(0deg, #fff 0%, rgba(255, 255, 255, .85) 100%);
+            border-top: 1px solid var(--border)
+        }
+
+        .inputbar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 8px 10px
+        }
+
+        .inputbar input {
+            flex: 1;
+            background: transparent;
+            border: 0;
+            outline: 0;
+            color: var(--text);
+            font-size: 15px
+        }
+
+        .send {
+            border: 0;
+            padding: 10px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 800;
+            background: linear-gradient(180deg, #4d4d4d, #252525);
+            color: white
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700
+        }
+
+        .btn.copy {
+            background: #eff6ff
+        }
+
+        .btn.call {
+            background: #ecfdf5
+        }
+
+        .btn.report {
+            background: #fff7ed;
+            color: #9a3412
+        }
+
+        .btn.leave {
+            background: #fef2f2;
+            color: #991b1b
+        }
+    </style>
+    <style>
+        body {
+            padding: 0px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .wrap-mobile {
+            margin: 0;
+            width: 360px;
+            height: 640px;
+            display: flex;
+            border: 1px solid black;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 5%;
+            overflow: hidden;
+        }
+
+        .navigation {
+            width: 100%;
+            height: 557px;
+
+
+            display: flex;
+            flex-direction: column;
+            overflow: auto;
+            /* 자식 넘침 잘라내기 */
+
+        }
+
+        nav {
+            width: 100%;
+            height: 59px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: end;
+        }
+
+        .nav-box {
+            width: 112px;
+            height: 48px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .nav-img {
+            width: 20px;
+            height: 20px;
+            margin: 5.5px 0px;
+        }
+
+        .nav-subject {
+            width: 72px;
+            height: 15px;
+            text-align: center;
+            color: #000;
+            font-family: Poppins;
+            font-size: 10.992px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 14.656px;
+            /* 133.333% */
+        }
+
+        .line {
+            width: 94px;
+            height: 2px;
+            background-color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap-mobile">
+        <div class="navigation">
+            <main class="phone">
+                <header class="header">
+                    <div class="title">🚕 파티 멤버 <span class="badge">현재 3 / 최대 4</span></div>
+                    <div class="subtitle">같은 목적지로 가는 승객을 빠르게 모아 탑승해요!</div>
+                </header>
+
+                <section class="scroll">
+                    <!-- 파티 멤버 -->
+                    <div>
+                        <div class="section-label">파티 멤버</div>
+                        <div class="members" aria-label="party members">
+                            <article class="card leader">
+                                <div class="row">
+                                    <div class="avatar">L</div>
+                                    <div class="info">
+                                        <div class="name">이재성 <span class="role">(리더)</span></div>
+                                        <div class="meta-line">성별: 남 <br> 010-XXXX-XXXX</div>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="card me">
+                                <div class="row">
+                                    <div class="avatar">Me</div>
+                                    <div class="info">
+                                        <div class="name">나</div>
+                                        <div class="meta-line">성별: 남 <br> 010-XXXX-XXXX</div>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="card">
+                                <div class="row">
+                                    <div class="avatar" style="background:#8b5cf6">K</div>
+                                    <div class="info">
+                                        <div class="name">박승현</div>
+                                        <div class="meta-line">성별: 남 <br> 010-XXXX-XXXX</div>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="card empty">
+                                <div class="row">
+                                    <div class="avatar" style="background:#9ca3af">+</div>
+                                    <div class="info">
+                                        <div class="name">빈 자리</div>
+                                        <div class="meta-line">성별: - </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="hint">리더가 탑승 확정하면 파티가 잠겨요!</div>
+                    </div>
+
+                    <!-- ✅ 이 구역만 스크롤 -->
+                    <div class="chat-section">
+                        <div class="section-label">그룹 채팅</div>
+                        <div class="chat-wrap" aria-label="group chat (스크롤 가능)">
+                            <!-- 예시 대화 -->
+                            <div class="chat you">
+                                <div>
+                                    <div class="sender">이재성(리더)</div>
+                                    <div class="bubble">3번 출구 앞에서 봅시다</div>
+                                    <div class="meta">오후 3:21</div>
+                                </div>
+                            </div>
+                            <div class="chat me">
+                                <div>
+                                    <div class="sender">나</div>
+                                    <div class="bubble">알겠습니다!!</div>
+                                    <div class="meta">오후 3:22 • 전송됨</div>
+                                </div>
+                            </div>
+                            <!-- 스크롤 테스트용 더미 -->
+                            <div class="chat you">
+                                <div>
+                                    <div class="sender">박승현</div>
+                                    <div class="bubble">지금 온천장역입니다. 금방 갈게요!</div>
+                                    <div class="meta">오후 3:23</div>
+                                </div>
+                            </div>
+                        </div>
+                </section>
+
+                <footer class="dock" aria-label="입력 및 기능">
+                    <div class="inputbar">
+                        <input type="text" placeholder="메시지를 입력하세요…" aria-label="메시지 입력창" />
+                        <button class="send" aria-label="보내기">보내기</button>
+                    </div>
+                    <div class="buttons">
+                        <a href="#" class="btn copy">🔗 파티 링크 복사</a>
+                        <a href="tel:010-0000-0000" class="btn call">📞 리더에게 전화</a>
+                        <a href="#" class="btn report">⚠️ 신고</a>
+                        <a href="./taxi.html" class="btn leave">🚪 파티 떠나기</a>
+                    </div>
+                </footer>
+            </main>
+        </div>
+
+        <nav>
+            <a href="./kick.html" class="nav-box">
+                <img class="nav-img" src="./kick.png" alt="">
+                <div class="nav-subject">킥보드 • 자전거</div>
+            </a>
+            <a href="./bus.html" class="nav-box">
+                <img class="nav-img" src="./bus.png" alt="">
+                <div class="nav-subject">대중교통</div>
+            </a>
+            <a href="./taxi.html" class="nav-box">
+                <div class="line"></div>
+                <img class="nav-img" src="./taxi.png" alt="">
+                <div class="nav-subject">택시</div>
+            </a>
+        </nav>
+    </div>
+</body>
+
+
+</html>
